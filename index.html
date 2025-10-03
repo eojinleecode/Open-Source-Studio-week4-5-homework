@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="my.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book List CRUD</title>
+</head>
+<body>
+  <h1>Library Page</h1>
+  <table id="bookTable">
+    <thead>
+      <tr>  
+        <th>Rank</th>
+        <th>Title</th>
+        <th>Year</th>
+        <th>Publisher</th>
+        <th>Author</th>
+        <th>ISBM</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>10</td>
+        <td>The Hobbit</td>
+        <td>1937</td>
+        <td>George Allen & Unwin</td>
+        <td>J.R.R. Tolkien</td>
+        <td>123901-123121</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>Harry Potter and the Philosopher's Stone</td>
+        <td>1997</td>
+        <td>Bloomsbury Publishing</td>
+        <td>J.K. Rowling</td>
+        <td>123901-123129</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>The Little Prince</td>
+        <td>1943</td>
+        <td>Reynal & Hitchcock</td>
+        <td>Antoine de Saint-Exupéry</td>
+        <td>723901-873121</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>	A Tale of Two Cities</td>
+        <td>1859</td>
+        <td>Chapman & Hall (serial: All the Year Round)</td>
+        <td>Charles Dickens</td>
+        <td>543901-123900</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Dream of the Red Chamber</td>
+        <td>1791</td>
+        <td>Cheng Weiyuan & Gao E (editors)</td>
+        <td>Cao Xueqin</td>
+        <td>123123-127810</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>	And Then There Were None</td>
+        <td>1939</td>
+        <td>George Allen & Unwin</td>
+        <td>J.R.R. Tolkien</td>
+        <td>123192-123812</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>	The Chronicles of Narnia</td>
+        <td>1950-1956</td>
+        <td>Geoffrey Bles (UK), Macmillan/HarperCollins (US)</td>
+        <td>C.S. Lewis</td>
+        <td>123901-123121</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>	The Da Vinci Code</td>
+        <td>2003</td>
+        <td>Doubleday</td>
+        <td>Dan Brown</td>
+        <td>982901-128822</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Steps to Christ</td>
+        <td>1892</td>
+        <td>Fleming H. Revell Company</td>
+        <td>Ellen G. White</td>
+        <td>793201-421121</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>	Anne of Green Gables</td>
+        <td>1908</td>
+        <td>L.C. Page & Co.</td>
+        <td>L.M. Montgomery</td>
+        <td>123901-123121</td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+  <h2>Add New Book</h2>
+
+  <form action="add.html" method="get">
+    <button type="submit">Add</button>
+  </form>
+
+  <script>
+
+
+    function deleteRow(btn) {
+      const row = btn.parentNode.parentNode;
+      row.parentNode.removeChild(row);
+    }
+
+    function editRow(btn) {
+      const row = btn.parentNode.parentNode;
+      const cells = row.getElementsByTagName("td");
+      for (let i = 0; i < 5; i++) {
+        const input = prompt(`Edit ${['Rank','Title','Year','Publisher','Author'][i]}`, cells[i].innerText);
+        if (input !== null) cells[i].innerText = input;
+      }
+    }
+  </script>
+</body>
+</html>

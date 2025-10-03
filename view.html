@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="my.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Book</title>
+</head>
+<body>
+  <h1>Book Details</h1>
+
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>Title</th>
+      <td>Example Book Title</td>
+    </tr>
+    <tr>
+      <th>Year</th>
+      <td>2023</td>
+    </tr>
+    <tr>
+      <th>Publisher</th>
+      <td>Example Publisher</td>
+    </tr>
+    <tr>
+      <th>Author</th>
+      <td>John Doe</td>
+    </tr>
+    <tr>
+      <th>ISBN</th>
+      <td>123901-123121</td>
+    </tr>
+    <tr>
+      <th>Genre</th>
+      <td>Fiction</td>
+    </tr>
+  </table>
+
+  <br>
+
+  <button onclick="location.href='edit.html'">Edit</button>
+  <button onclick="confirmDelete()">Delete</button>
+  <button onclick="location.href='index.html'">List</button>
+
+  <script>
+    function confirmDelete() {
+      if (confirm("Do you want to delete this item?")) {
+        alert("Item deleted");
+        location.href = "index.html";
+      }
+    }
+  </script>
+</body>
+</html>
